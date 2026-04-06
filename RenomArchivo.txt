@@ -1,0 +1,53 @@
+Este es un archivo de solo texto.
+1. Borrado accidental (Sin haber hecho commit)
+Situación: Borraste el archivo físicamente de tu carpeta (o usaste rm index.html), 
+pero no has ejecutado git commit.
+ Git todavía tiene la versión guardada en el área de preparación (index) o en el último commit.
+
+Comando: git restore index.html
+# Paso 1: Borras el archivo por error
+rm index.html
+
+# Paso 2: Verificas el estado (Git te dirá que falta un archivo)
+git status
+
+# Paso 3: Lo recuperas
+git restore index.html
+
+Resultado: El archivo vuelve a aparecer en tu carpeta exactamente
+ como estaba en el último commit.
+***********************************************
+
+2. Recuperar de un commit específico
+Situación: Quieres recuperar una versión de un archivo que existía hace 3 días, o que borraste y confirmaste (hiciste commit) hace tiempo. Necesitas el "ID" (hash) de ese momento.
+
+Comando: git checkout <hash> -- <archivo>
+
+Ejemplo de uso:
+# Paso 1: Buscas el hash del commit donde el archivo estaba bien
+git log --oneline
+# Supongamos que ves esto: "a1b2c3d Corrigiendo el navbar"
+
+# Paso 2: Traes el archivo de ese commit específico
+git checkout a1b2c3d -- index.html
+
+Resultado: Git sobreescribe tu index.html actual con la versión que tenía el commit a1b2c3d.
+*************************************************************
+
+3. Ver historial de archivos borrados
+Situación: No recuerdas cuándo borraste el archivo o cómo se llamaba exactamente, y necesitas ver en qué commits "murió" ese archivo para poder rescatarlo.
+
+Comando: git log --oneline -- <archivo>
+
+Ejemplo de uso:
+# Si sabes el nombre, ves su historia completa (incluyendo su eliminación)
+git log --oneline -- index.html
+
+# Si quieres ver TODOS los archivos borrados recientemente en el repo:
+git log --diff-filter=D --summary
+
+Resultado: Verás una lista de commits. El que esté arriba de todo
+        suele ser el commit donde el archivo fue eliminado.
+***********************************************************************
+
+
