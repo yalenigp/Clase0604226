@@ -1,4 +1,5 @@
 Este es un archivo de solo texto.
+
 1. Borrado accidental (Sin haber hecho commit)
 Situación: Borraste el archivo físicamente de tu carpeta (o usaste rm index.html), 
 pero no has ejecutado git commit.
